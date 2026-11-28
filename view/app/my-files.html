@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShareKit - My Files</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+        href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+        rel="stylesheet"
+    />
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+    <div class="min-h-screen">
+        <!-- Modern Dark Slate & Indigo Gradient Sidebar -->
+        <aside class="space-y-8 py-7 bg-gradient-to-b from-slate-900 via-slate-800 to-indigo-950 fixed top-0 left-0 h-full shadow-2xl z-20 overflow-hidden" id="sidebar" style="width: 250px; transition: 0.3s">
+            <div class="flex flex-col items-center px-4 text-center">
+                <div class="p-1 rounded-full bg-gradient-to-tr from-indigo-500 to-cyan-400 shadow-lg mb-3">
+                    <img src="../images/avt.png" width="76" class="rounded-full bg-slate-800 object-cover" />
+                </div>
+                <h1 class="text-lg font-semibold text-white tracking-wide">Er Anand</h1>
+                <p class="text-xs text-slate-400 mt-0.5">eranand@gmail.com</p>
+            </div>
+
+            <div class="px-4 flex flex-col gap-2.5">
+                <a href="./dashboard.html">
+                    <button class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 font-medium hover:bg-white/10 hover:text-white transition-all cursor-pointer">
+                        <i class="ri-apps-line text-lg"></i>
+                        <label class="cursor-pointer">Dashboard</label>
+                    </button>
+                </a>
+
+                <a href="./my-files.html">
+                    <button class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-indigo-600 text-white font-medium shadow-md shadow-indigo-600/30 hover:bg-indigo-500 transition-all cursor-pointer">
+                        <i class="ri-file-line text-lg"></i>
+                        <label class="cursor-pointer">My Files</label>
+                    </button>
+                </a>
+
+                <a href="./history.html">
+                    <button class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 font-medium hover:bg-white/10 hover:text-white transition-all cursor-pointer">
+                        <i class="ri-history-line text-lg"></i>
+                        <label class="cursor-pointer">History</label>
+                    </button>
+                </a>
+
+                <div class="pt-4 mt-2 border-t border-slate-700/60">
+                    <button class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-rose-400 font-medium hover:bg-rose-500/15 hover:text-rose-300 transition-all cursor-pointer">
+                        <i class="ri-logout-circle-r-line text-lg"></i>
+                        <label class="cursor-pointer">Logout</label>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Section -->
+        <section id="section" style="margin-left: 250px; transition: 0.3s">
+            <!-- Glassmorphism Top Navbar -->
+            <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 px-6 py-3.5 w-full sticky top-0 z-10 flex justify-between items-center">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center">
+                        <i class="ri-contrast-2-fill text-2xl text-indigo-600"></i>
+                    </div>
+                    <h1 class="text-xl font-bold tracking-tight text-slate-800">Share<span class="text-indigo-600">Kit</span></h1>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button title="Logout" class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-100 text-slate-600 hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer">
+                        <i class="ri-logout-circle-r-line text-lg"></i>
+                    </button>
+                    <button onclick="toggleSidebar()" title="Toggle Sidebar" class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 transition-colors cursor-pointer">
+                        <i class="ri-menu-2-line text-lg"></i>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- My Files Body -->
+            <div class="p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap justify-between items-center gap-4">
+                    <div>
+                        <h1 class="text-2xl font-bold text-slate-800">My Files</h1>
+                        <p class="text-sm text-slate-500">Manage, download, and share your uploaded files</p>
+                    </div>
+                    <button onclick="toggleDrawer()" class="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-5 py-2.5 rounded-xl shadow-md shadow-indigo-600/20 hover:shadow-lg transition-all cursor-pointer">
+                        <i class="ri-add-line text-lg"></i>
+                        <label class="cursor-pointer">Add File</label>
+                    </button>
+                </div>
+
+                <!-- Modern Table Card -->
+                <div class="bg-white rounded-2xl border border-slate-200/70 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse">
+                            <thead>
+                                <tr class="bg-slate-900 text-slate-200 text-xs uppercase tracking-wider text-left">
+                                    <th class="font-semibold py-4 pl-6">Filename</th>
+                                    <th class="font-semibold py-4">Type</th>
+                                    <th class="font-semibold py-4">Size</th>
+                                    <th class="font-semibold py-4">Created</th>
+                                    <th class="font-semibold py-4 pr-6 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-sm text-slate-600">
+                                <tr class="hover:bg-slate-50/80 transition-colors">
+                                    <td class="py-4 pl-6 font-medium text-slate-800">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-9 h-9 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center shrink-0">
+                                                <i class="ri-image-line text-lg"></i>
+                                            </div>
+                                            <span>Introduction to html</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4">
+                                        <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-50 text-cyan-700">Image</span>
+                                    </td>
+                                    <td class="py-4 font-medium text-slate-500">20.03 Mb</td>
+                                    <td class="py-4 text-slate-500">24 June 2025</td>
+                                    <td class="py-4 pr-6">
+                                        <div class="flex items-center justify-end gap-2">
+                                            <button title="Delete" class="w-8 h-8 flex items-center justify-center rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-500 hover:text-white transition-colors cursor-pointer"> 
+                                                <i class="ri-delete-bin-4-line"></i>
+                                            </button>
+
+                                            <button title="Download" class="w-8 h-8 flex items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-500 hover:text-white transition-colors cursor-pointer"> 
+                                                <i class="ri-download-line"></i>
+                                            </button>
+
+                                            <button title="Share" class="w-8 h-8 flex items-center justify-center rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-500 hover:text-white transition-colors cursor-pointer"> 
+                                                <i class="ri-share-line"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr class="hover:bg-slate-50/80 transition-colors">
+                                    <td class="py-4 pl-6 font-medium text-slate-800">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-9 h-9 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center shrink-0">
+                                                <i class="ri-image-line text-lg"></i>
+                                            </div>
+                                            <span>Introduction to html</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4">
+                                        <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-50 text-cyan-700">Image</span>
+                                    </td>
+                                    <td class="py-4 font-medium text-slate-500">20.03 Mb</td>
+                                    <td class="py-4 text-slate-500">24 June 2025</td>
+                                    <td class="py-4 pr-6">
+                                        <div class="flex items-center justify-end gap-2">
+                                            <button title="Delete" class="w-8 h-8 flex items-center justify-center rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-500 hover:text-white transition-colors cursor-pointer"> 
+                                                <i class="ri-delete-bin-4-line"></i>
+                                            </button>
+
+                                            <button title="Download" class="w-8 h-8 flex items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-500 hover:text-white transition-colors cursor-pointer"> 
+                                                <i class="ri-download-line"></i>
+                                            </button>
+
+                                            <button title="Share" class="w-8 h-8 flex items-center justify-center rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-500 hover:text-white transition-colors cursor-pointer"> 
+                                                <i class="ri-share-line"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr class="hover:bg-slate-50/80 transition-colors"> 
+                                    <td class="py-4 pl-6 font-medium text-slate-800">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-9 h-9 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center shrink-0">
+                                                <i class="ri-image-line text-lg"></i>
+                                            </div>
+                                            <span>Introduction to html</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4">
+                                        <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-50 text-cyan-700">Image</span>
+                                    </td>
+                                    <td class="py-4 font-medium text-slate-500">20.03 Mb</td>
+                                    <td class="py-4 text-slate-500">24 June 2025</td>
+                                    <td class="py-4 pr-6">
+                                        <div class="flex items-center justify-end gap-2">
+                                            <button title="Delete" class="w-8 h-8 flex items-center justify-center rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-500 hover:text-white transition-colors cursor-pointer"> 
+                                                <i class="ri-delete-bin-4-line"></i>
+                                            </button>
+
+                                            <button title="Download" class="w-8 h-8 flex items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-500 hover:text-white transition-colors cursor-pointer"> 
+                                                <i class="ri-download-line"></i>
+                                            </button>
+
+                                            <button title="Share" class="w-8 h-8 flex items-center justify-center rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-500 hover:text-white transition-colors cursor-pointer"> 
+                                                <i class="ri-share-line"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modern Slide-Over Drawer -->
+        <div class="fixed w-full sm:w-4/12 bg-white shadow-2xl border-l border-slate-200/80 top-0 h-full p-6 space-y-6 z-30" style="right: -33.33%; transition: 0.2s;" id="drawer">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                        <i class="ri-upload-cloud-2-line text-xl"></i>
+                    </div>
+                    <h1 class="text-lg font-bold text-slate-800">Adding a new file</h1>
+                </div>
+                <button onclick="toggleDrawer()" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer">
+                    <i class="ri-close-circle-fill text-xl"></i>
+                </button>
+            </div>
+            <div class="h-px bg-slate-100 -mx-6"></div>
+            <form class="space-y-5">
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-sm text-slate-700 font-semibold">Filename</label>
+                    <input required class="py-2.5 px-3.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all" placeholder="Enter file name">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-sm text-slate-700 font-semibold">Choose a file</label>
+                    <input type="file" required class="py-2.5 px-3.5 rounded-xl border border-dashed border-slate-300 bg-slate-50/50 text-sm text-slate-600 file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-600 hover:file:bg-indigo-100 cursor-pointer">
+                </div>
+
+                <button class="w-full py-2.5 px-6 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-medium shadow-md shadow-indigo-600/20 transition-all cursor-pointer">
+                    Upload Now
+                </button>
+            </form>
+
+            <!-- Modern Progress Bar -->
+            <div class="space-y-2 pt-2">
+                <div class="flex justify-between text-xs font-semibold text-slate-500">
+                    <span>Uploading...</span>
+                    <span class="text-emerald-600">50%</span>
+                </div>
+                <div class="bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-emerald-400 to-teal-500 w-6/12 rounded-full transition-all duration-300"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../js/layout.js"></script>
+    <script src="../js/my-files.js"></script>
+</body>
+</html>
